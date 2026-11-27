@@ -1,0 +1,82 @@
+@startuml seq_laporan
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+autonumber "<b>0."
+title Sequence Diagram SP-KF05 – Generate Financial Report
+
+actor "Finance Staff" as FS
+boundary "HalamanLaporan" as HL
+control "ControllerLaporan" as CL
+entity "Project" as PR
+entity "BudgetPlan" as BP
+entity "FinancialTransaction" as TR
+entity "FinancialReport" as LK
+control "EksporLaporan" as EX
+database "Database" as DB
+
+FS -> HL : bukaHalamanLaporan()
+activate HL
+HL -> CL : getDaftarProyek()
+activate CL
+CL -> PR : getProjectWithApprovedBudget()
+activate PR
+PR -> DB : SELECT projects JOIN budget_plans\nWHERE status = 'Approved'
+DB --> PR : daftar proyek
+PR --> CL : List<Project>
+deactivate PR
+CL --> HL : List<Project>
+deactivate CL
+HL --> FS : tampilkan filter (proyek, periode)
+
+FS -> HL : pilihFilter(projectId, tglAwal, tglAkhir)
+FS -> HL : klikTampilkan()
+HL -> HL : validasiPeriode()
+
+alt periode tidak valid (tglAwal > tglAkhir)
+  HL --> FS : tampilkan pesan validasi
+else periode valid
+  HL -> CL : buatLaporan(projectId, tglAwal, tglAkhir)
+  activate CL
+  CL -> BP : getApprovedBudget(projectId)
+  activate BP
+  BP -> DB : SELECT total_cost FROM budget_plans
+  DB --> BP : totalCost
+  BP --> CL : totalCost
+  deactivate BP
+  CL -> TR : generateReport(projectId, tglAwal, tglAkhir)
+  activate TR
+  TR -> DB : SELECT daftar transaksi dan SUM(amount)\nper type WHERE status = 'Approved'
+  DB --> TR : rekap + daftar transaksi
+  TR -> DB : SELECT SUM(amount) Expense status\nApproved/Pending Approval, COUNT Pending Approval
+  DB --> TR : pengeluaranTercatat, jumlahPending
+  TR --> CL : data laporan
+  deactivate TR
+
+  alt tidak ada transaksi pada periode
+    CL --> HL : laporan kosong
+    HL --> FS : tampilkan "Tidak ada transaksi\npada periode ini"
+  else ada transaksi
+    CL -> LK : hitung(dataLaporan, totalCost)
+    activate LK
+    LK -> LK : totalPemasukan, totalPengeluaran,\nsaldoProyek, sisaAnggaran,\nrealisasiAnggaran, selisihOverBudget
+    LK -> LK : siapkanDataGrafik()
+    LK --> CL : laporan + data grafik
+    deactivate LK
+    CL --> HL : laporan
+    deactivate CL
+    HL --> FS : tampilkan tabel laporan\n+ grafik keuangan
+
+    opt Finance Staff mengekspor laporan
+      FS -> HL : klikEkspor(format PDF/Excel)
+      HL -> EX : ekspor(laporan, format)
+      activate EX
+      EX --> HL : berkas laporan
+      deactivate EX
+      HL --> FS : unduh berkas laporan
+    end
+  end
+end
+deactivate HL
+@enduml

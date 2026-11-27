@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:#fff;width:1180px;padding:26px 30px}
+.h{font-size:12px;color:#2f6fb0;font-weight:bold;letter-spacing:.5px}.t{font-size:22px;font-weight:bold;color:#1f3b57;margin:4px 0 2px}.s{font-size:13px;color:#6b7a8c;margin-bottom:20px;border-bottom:1px solid #e3e8ee;padding-bottom:14px}
+.lay{display:flex;align-items:stretch;gap:0}
+.box{border-radius:10px;padding:14px 16px;font-size:12.5px;color:#24303d}
+.box b{display:block;font-size:15px;margin-bottom:8px}
+.box li{margin:3px 0}.box ul{margin:0;padding-left:18px}
+.u{width:150px;background:#f4f6f9;border:1px solid #cfd8e3;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.v{background:#e9f2fb;border:1.5px solid #7fb0e0}.c{background:#fdf3e1;border:1.5px solid #e6b45c}.m{background:#e8f6ef;border:1.5px solid #6cbf94}
+.db{width:200px;background:#f4f6f9;border:1px solid #cfd8e3;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.ar{width:70px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:11px;color:#55657a;text-align:center}
+.ar i{font-style:normal;font-size:24px;color:#7a8899;line-height:1}
+.col{flex:1}
+.foot{margin-top:18px;font-size:12px;color:#6b7a8c;border-top:1px solid #e3e8ee;padding-top:10px}
+</style></head><body>
+<div class="h">ARSITEKTUR | MODEL–VIEW–CONTROLLER</div><div class="t">Arsitektur MVC SIMT Kurnia Furniture Bogor</div><div class="s">Aplikasi web Laravel 10 (PHP 8.1) · MySQL 8.0 · Apache/Nginx</div>
+<div class="lay">
+<div class="box u"><b>Pengguna</b>Owner, Manager, Sales, Admin RAB, Production Team, Finance Staff, HRD<br><br>(Browser)</div>
+<div class="ar"><i>⇄</i>HTTP request /<br>response</div>
+<div class="col box v"><b>View (Blade · HTML/CSS/JS)</b><ul><li>FormTransaksi (UI-01)</li><li>HalamanLaporan</li><li>Dashboard Owner (UI-02, grafik Bar/Pie)</li><li>Form RAB, Material, Produksi, HRD, Approval</li></ul></div>
+<div class="ar"><i>⇄</i>input /<br>data tampilan</div>
+<div class="col box c"><b>Controller</b><ul><li>ControllerKeuangan</li><li>ControllerLaporan</li><li>Notifikasi, EksporLaporan</li><li>Controller modul lain (Deal, RAB, Material, Produksi, HRD, Approval)</li></ul>Validasi input, aturan bisnis (cek anggaran), routing</div>
+<div class="ar"><i>⇄</i>panggil method /<br>hasil data</div>
+<div class="col box m"><b>Model (Eloquent)</b><ul><li>Project, BudgetPlan</li><li>FinancialTransaction</li><li>Material, Approval</li><li>FinancialReport (non-persisten)</li><li>User, Role, Customer, dll.</li></ul></div>
+<div class="ar"><i>⇄</i>SQL<br>(Q-KF01–Q-KF09)</div>
+<div class="box db"><b>MySQL 8.0</b>projects<br>budget_plans<br>financial_transactions<br>materials<br>users, roles, …</div>
+</div>
+<div class="foot">Alur: pengguna berinteraksi dengan View → Controller memvalidasi dan menjalankan logika bisnis → Model membaca/menyimpan data ke MySQL → hasil dikembalikan ke View.</div>
+</body></html>

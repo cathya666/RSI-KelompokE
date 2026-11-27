@@ -1,0 +1,199 @@
+@startuml class_keseluruhan
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 50
+hide circle
+title Diagram Kelas Keseluruhan – SIMT Kurnia Furniture Bogor
+
+class User {
+  - userId : int
+  - username : String
+  - password : String
+  - roleId : int
+  - deletedAt : Timestamp
+  + login() : boolean
+  + logout() : void
+  + getRole() : Role
+}
+class Role {
+  - roleId : int
+  - roleName : String
+  - permissions : List<String>
+  + getPermissions() : List
+  + hasAccess(menu) : boolean
+}
+class Customer {
+  - customerId : int
+  - name : String
+  - address : String
+  - phone : String
+  - email : String
+  + addCustomer() : void
+  + updateCustomer() : void
+  + getCustomer() : Customer
+}
+class Deal {
+  - dealId : int
+  - dealDate : Date
+  - projectType : String
+  - status : String
+  + createDeal() : void
+  + updateDealStatus() : void
+  + getDeal() : Deal
+}
+class Project {
+  - projectId : int
+  - projectCode : String
+  - projectName : String
+  - customerId : int
+  - startDate : Date
+  - endDate : Date
+  - status : String
+  + createProject() : void
+  + updateProgress() : void
+  + getProject() : Project
+  + getProjectWithApprovedBudget() : List<Project>
+}
+class BudgetPlan {
+  - budgetId : int
+  - projectId : int
+  - materialCost : double
+  - laborCost : double
+  - totalCost : double
+  - status : String
+  + compileBudget() : void
+  + calculateTotal() : double
+  + submitForApproval() : void
+  + getApprovedBudget(projectId) : double
+}
+class Material {
+  - materialId : int
+  - name : String
+  - unit : String
+  - price : double
+  - stock : int
+  + addMaterial() : void
+  + updateStock() : void
+  + getPrice() : double
+  + getDaftarMaterial() : List<Material>
+}
+class MaterialRequest {
+  - requestId : int
+  - requestDate : Date
+  - quantity : int
+  - status : String
+  + submitRequest() : void
+  + verifyStock() : boolean
+  + getRequestStatus() : String
+}
+class ProductionReport {
+  - reportId : int
+  - reportDate : Date
+  - progressPercent : int
+  - documentation : String
+  + submitReport() : void
+  + uploadPhoto() : void
+  + updateProgress() : void
+}
+class Installation {
+  - installationId : int
+  - scheduledDate : Date
+  - address : String
+  - status : String
+  + scheduleInstallation() : void
+  + updateStatus() : void
+}
+class FinancialTransaction {
+  - transactionId : int
+  - projectId : int
+  - materialId : int
+  - date : Date
+  - type : String
+  - quantity : int
+  - amount : double
+  - description : String
+  - status : String
+  - isOverBudget : boolean
+  + recordTransaction(data, status, isOverBudget) : int
+  + getPengeluaranTercatat(projectId) : double
+  + generateReport(projectId, tglAwal, tglAkhir) : List
+  + getBarangTerlaris(tglAwal, tglAkhir, limit) : List
+}
+class FinancialReport <<non-persistent>> {
+  - totalPemasukan : double
+  - totalPengeluaran : double
+  - saldoProyek : double
+  - sisaAnggaran : double
+  - realisasiAnggaran : double
+  - selisihOverBudget : double
+  + hitung(dataLaporan, totalCost) : void
+  + siapkanDataGrafik() : Map
+}
+class Attendance {
+  - attendanceId : int
+  - userId : int
+  - date : Date
+  - checkIn : Time
+  - checkOut : Time
+  - status : String
+  + recordAttendance() : void
+  + calculateHours() : double
+}
+class Payroll {
+  - payrollId : int
+  - userId : int
+  - period : String
+  - basicSalary : double
+  - allowance : double
+  - totalSalary : double
+  - status : String
+  + calculatePayroll() : double
+  + submitPayroll() : void
+}
+class Approval {
+  - approvalId : int
+  - documentType : String
+  - documentId : int
+  - status : String
+  - approvalDate : Date
+  - notes : String
+  + approve() : void
+  + reject() : void
+  + getApprovalStatus() : String
+}
+class Dashboard {
+  - dashboardId : int
+  - lastUpdated : Timestamp
+  - analyticsType : String
+  + showProgress() : void
+  + showFinancial() : void
+  + showAnalytics() : void
+}
+
+User "*" -- "1" Role
+User "1" -- "0..*" Customer
+User "1" ..> "0..*" Deal
+User "1" *-- "0..*" Attendance
+User "1" ..> "0..*" Approval
+Customer "1" -- "0..*" Deal
+Deal "1" -- "0..*" Project
+Project "1" *-- "0..1" BudgetPlan
+Project "1" *-- "0..*" ProductionReport
+Project "1" o-- "0..1" Installation
+Project "1" -- "0..*" MaterialRequest
+Project "1" -- "0..*" FinancialTransaction
+MaterialRequest "0..*" --> "1" Material
+FinancialTransaction "0..*" --> "0..1" Material
+MaterialRequest "1" --> "0..1" Approval
+BudgetPlan "1" --> "0..1" Approval
+FinancialTransaction "1" --> "0..1" Approval
+Payroll "1" --> "0..*" Approval
+Payroll "1" ..> "1..*" Attendance
+FinancialTransaction ..> FinancialReport : generateReport()
+FinancialReport ..> BudgetPlan : totalCost
+Dashboard "1" ..> "0..*" Project
+Dashboard ..> FinancialReport
+Dashboard "1" ..> "0..*" Installation
+@enduml

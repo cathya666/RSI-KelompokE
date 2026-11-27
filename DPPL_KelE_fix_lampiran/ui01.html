@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:#eef1f5;width:1280px}
+.top{height:56px;background:#1f3b57;color:#fff;display:flex;align-items:center;padding:0 24px;justify-content:space-between}
+.top b{font-size:18px}.top span{font-size:13px;opacity:.9}
+.wrap{display:flex}
+.side{width:220px;background:#fff;min-height:760px;border-right:1px solid #dde3ea;padding:16px 0}
+.side div{padding:11px 22px;font-size:14px;color:#3a4a5c}
+.side .on{background:#e6eef7;color:#1f3b57;font-weight:bold;border-left:4px solid #2f6fb0}
+.main{flex:1;padding:26px 34px}
+h1{font-size:22px;margin:0 0 4px;color:#1f3b57}.sub{color:#6b7a8c;font-size:13px;margin-bottom:18px}
+.card{background:#fff;border:1px solid #dde3ea;border-radius:10px;padding:22px 26px;margin-bottom:18px}
+.row{display:flex;gap:22px;margin-bottom:16px}.f{flex:1}
+label{display:block;font-size:13px;font-weight:bold;color:#33475b;margin-bottom:6px}
+.in{border:1px solid #c5cfda;border-radius:6px;padding:10px 12px;font-size:14px;color:#24303d;background:#fff;min-height:40px}
+.sel:after{content:"▾";float:right;color:#6b7a8c}
+.ph{color:#9aa6b3}
+.radio{display:flex;gap:26px;font-size:14px;padding-top:9px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #2f6fb0;margin-right:6px;vertical-align:-2px}
+.dot.on{background:radial-gradient(#2f6fb0 45%,#fff 50%)}
+.info{background:#f4f8fc;border:1px solid #cfe0f1;border-radius:8px;padding:12px 16px;font-size:13px;color:#33475b;display:flex;gap:36px}
+.info b{display:block;font-size:16px;color:#1f3b57;margin-top:3px}
+.btns{display:flex;gap:12px;justify-content:flex-end}
+.btn{padding:11px 22px;border-radius:6px;font-size:14px;font-weight:bold}
+.p{background:#2f6fb0;color:#fff}.s{background:#fff;border:1px solid #c5cfda;color:#33475b}
+.warn{background:#fff6e5;border:1px solid #f0c36d;color:#8a5a00;border-radius:8px;padding:12px 16px;font-size:13px}
+.tag{display:inline-block;background:#eef1f5;border-radius:4px;padding:1px 6px;font-size:11px;color:#6b7a8c;margin-left:6px}
+</style></head><body>
+<div class="top"><b>SIMT Kurnia Furniture Bogor</b><span>Finance Staff · finance.staff &nbsp;|&nbsp; Keluar</span></div>
+<div class="wrap"><div class="side"><div>Dashboard</div><div class="on">Transaksi Keuangan</div><div>Laporan Keuangan</div><div>Riwayat Transaksi</div></div>
+<div class="main"><h1>Catat Transaksi Keuangan</h1><div class="sub">UI-01_FormTransaksi · Hanya proyek dengan RAB berstatus <b>Approved</b> yang dapat dipilih</div>
+<div class="card">
+<div class="row"><div class="f"><label>Proyek *</label><div class="in sel">PRJ-202609-0001 — Kitchen Set Minimalis</div></div>
+<div class="f"><label>Tanggal Transaksi *</label><div class="in">25/11/2026</div></div></div>
+<div class="row"><div class="f"><label>Jenis Transaksi *</label><div class="radio"><span><i class="dot"></i>Income (Pemasukan)</span><span><i class="dot on"></i>Expense (Pengeluaran)</span></div></div>
+<div class="f"><label>Kategori *</label><div class="in sel">Pembelian Material</div></div></div>
+<div class="row"><div class="f"><label>Material <span class="tag">wajib untuk Pembelian Material</span></label><div class="in sel">Multiplek 18 mm (lembar)</div></div>
+<div class="f"><label>Jumlah (Qty)</label><div class="in">15</div></div></div>
+<div class="row"><div class="f"><label>Nominal (Rp) *</label><div class="in">Rp 4.500.000</div></div><div class="f"></div></div>
+<div class="row"><div class="f"><label>Deskripsi *</label><div class="in" style="min-height:70px">Pembelian multiplek tambahan untuk kabinet atas</div></div></div>
+<div class="info"><div>Total RAB<b>Rp 40.000.000</b></div><div>Pengeluaran tercatat<b>Rp 37.200.000</b></div><div>Sisa anggaran<b>Rp 2.800.000</b></div><div>Setelah transaksi ini<b style="color:#b45309">−Rp 1.700.000</b></div></div>
+</div>
+<div class="warn" style="margin-bottom:18px">⚠ Transaksi melebihi anggaran sebesar <b>Rp 1.700.000</b>. Jika dikirim, transaksi berstatus <b>Pending Approval</b> dan peringatan dikirim ke Manager.</div>
+<div class="btns"><div class="btn s">Batal</div><div class="btn p">Simpan Transaksi</div></div>
+</div></div></body></html>

@@ -1,0 +1,100 @@
+@startuml seq_transaksi
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign left
+skinparam responseMessageBelowArrow true
+autonumber "<b>0."
+title Sequence Diagram SP-KF05 – Record Financial Transaction
+
+actor "Finance Staff" as FS
+boundary "FormTransaksi" as FT
+control "ControllerKeuangan" as CK
+entity "Project" as PR
+entity "BudgetPlan" as BP
+entity "FinancialTransaction" as TR
+control "Notifikasi" as NT
+control "ControllerLaporan" as CL
+entity "FinancialReport" as LK
+database "Database" as DB
+
+FS -> FT : bukaMenuTransaksi()
+activate FT
+FT -> CK : getProyekRABApproved()
+activate CK
+CK -> PR : getProjectWithApprovedBudget()
+activate PR
+PR -> DB : SELECT projects JOIN budget_plans\nWHERE budget_plans.status = 'Approved'
+DB --> PR : daftar proyek
+PR --> CK : List<Project>
+deactivate PR
+CK --> FT : List<Project>
+deactivate CK
+FT --> FS : tampilkan form transaksi
+
+FS -> FT : isiData(projectId, type, materialId,\nquantity, amount, description)
+FS -> FT : klikKirim()
+FT -> FT : validasiInput()\n(amount > 0, description wajib,\ntype = Income/Expense)
+
+alt input tidak valid
+  FT --> FS : tampilkan pesan validasi
+else input valid
+  FT -> CK : simpanTransaksi(data)
+  activate CK
+  CK -> BP : getApprovedBudget(projectId)
+  activate BP
+  BP -> DB : SELECT total_cost FROM budget_plans\nWHERE project_id = ? AND status = 'Approved'
+  DB --> BP : totalCost
+  BP --> CK : totalCost
+  deactivate BP
+
+  opt type = Expense
+    CK -> TR : getPengeluaranTercatat(projectId)
+    activate TR
+    TR -> DB : SELECT SUM(amount) WHERE type = 'Expense'\nAND status IN ('Approved','Pending Approval')
+    DB --> TR : pengeluaranTercatat
+    TR --> CK : pengeluaranTercatat
+    deactivate TR
+    CK -> CK : cekAnggaran(pengeluaranTercatat\n+ amount, totalCost)
+  end
+
+  alt Over Budget (pengeluaranTercatat + amount > totalCost)
+    CK -> TR : recordTransaction(data, status = 'Pending Approval',\nisOverBudget = true)
+    activate TR
+    TR -> DB : INSERT INTO financial_transactions
+    DB --> TR : transactionId
+    TR --> CK : transactionId
+    deactivate TR
+    CK -> NT : kirimPeringatan(FinanceStaff, Manager, selisih)
+    activate NT
+    NT --> CK : terkirim
+    deactivate NT
+    CK --> FT : peringatan over budget
+    FT --> FS : tampilkan "Transaksi melebihi anggaran"\n+ nilai selisih (menunggu keputusan Manager)
+  else dalam anggaran atau Income
+    CK -> TR : recordTransaction(data, status = 'Approved',\nisOverBudget = false)
+    activate TR
+    TR -> DB : BEGIN; INSERT INTO financial_transactions; COMMIT
+    DB --> TR : transactionId
+    TR --> CK : transactionId
+    deactivate TR
+    CK -> CL : perbaruiLaporan(projectId)
+    activate CL
+    CL -> TR : generateReport(projectId)
+    activate TR
+    TR -> DB : SELECT type, SUM(amount)\nWHERE status = 'Approved' GROUP BY type
+    DB --> TR : rekap
+    TR --> CL : rekap
+    deactivate TR
+    CL -> LK : hitung(rekap, totalCost)
+    activate LK
+    LK --> CL : laporan terbaru
+    deactivate LK
+    CL --> CK : laporan diperbarui
+    deactivate CL
+    CK --> FT : sukses(transactionId)
+    FT --> FS : tampilkan notifikasi\n"Transaksi berhasil disimpan"
+  end
+  deactivate CK
+end
+deactivate FT
+@enduml
