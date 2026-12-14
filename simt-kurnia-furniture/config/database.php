@@ -23,7 +23,7 @@ class Database {
                 PDO::ATTR_EMULATE_PREPARES   => false,
             ];
             try {
-                self::$instance = new PDO($dsn, 'root', 'Unstopable6!', $opt);
+                self::$instance = new PDO($dsn, 'root', 'PASSWORD_SESUAIKAN', $opt);
             } catch (PDOException $e) {
                 http_response_code(500);
                 echo json_encode(['success' => false, 'message' => 'DB error: ' . $e->getMessage()]);
